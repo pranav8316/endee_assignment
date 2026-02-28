@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Streamlit: Run App",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": ["run", "app.py"],
+            "justMyCode": true
+        },
+        {
+            "name": "Python: Ingest PDFs",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/ingest.py",
+            "args": ["--pdf", "data/"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: Query CLI",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/query.py",
+            "args": ["What is dynamic programming?"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: Create Sample PDF",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/create_sample_pdf.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}

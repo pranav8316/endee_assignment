@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Placement RAG App",
+			"type": "shell",
+			"command": ".venv\\Scripts\\streamlit.exe run app.py",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

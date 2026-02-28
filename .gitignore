@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+.venv311/
+venv/
+env/
+ENV/
+
+# ChromaDB vector store
+data/chroma_db/
+
+# Environment variables — NEVER commit real secrets
+.env
+
+# Endee DB index (regenerate with ingest.py)
+data/endee_index.json
+
+# Generated PDFs (optional — keep if you want to share them)
+# data/*.pdf
+
+# VS Code
+.vscode/settings.json
+
+# OS
+.DS_Store
+Thumbs.db

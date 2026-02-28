@@ -1,0 +1,32 @@
+# docker-compose.yml
+# -------------------
+# Starts the Endee Vector Database server.
+#
+# Usage:
+#   docker-compose up -d        → start Endee server in background
+#   docker-compose down         → stop and remove container
+#   docker-compose logs -f      → view live logs
+#
+# The Python app connects to the Endee server at http://localhost:8080
+
+version: "3.9"
+
+services:
+  endee:
+    image: endeeio/endee-server:latest
+    container_name: endee-server
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persist vector data across container restarts
+      - endee-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  endee-data:
+    driver: local
